@@ -9,6 +9,8 @@ Email message language support.
 - **MIME**: distinguishes nested boundaries, media types, transfer encodings and quoted replies.
 - **Folding**: collapses headers, message parts and encoded attachments.
 
+![MIME headers, boundaries and transfer encodings in a message.](.github/demo.png)
+
 ## Installation
 
 To install `language-eml` search for it in the Install pane of the Lumine settings, or run the command `lumine --install lumine-code/language-eml`.

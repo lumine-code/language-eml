@@ -1,0 +1,62 @@
+{
+  "title": "language-eml",
+  "description": "MIME headers, boundaries and transfer encodings in a message.",
+  "recordedOn": "2026-12-21",
+  "sourceRevision": "2af66709f2f7ad4ace3c9b3e190ef7db047575a0",
+  "themeSourceRevision": "c21d522d79d2accebe8e84c4034bd6d2a8c091e6",
+  "mode": "normal",
+  "fontSettings": "default",
+  "scenario": "demo.js",
+  "recipeHash": "04e8ce7e83953003d48efb61279fd200f7f98704e1dd7175291874b2a593349a",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "electron": "45.8.2",
+    "chrome": "156.0.8078.159",
+    "devicePixelRatio": 1,
+    "locale": "en-GB",
+    "fontFamily": "Fira Code, Menlo, DejaVu Sans Mono, Consolas, monospace",
+    "fontSize": 14,
+    "themes": ["one-day-syntax", "one-day-ui"]
+  },
+  "viewport": { "width": 950, "height": 700 },
+  "cornerRadius": 10,
+  "privacy": { "version": 1, "location": "local-scratch", "textChecked": true },
+  "sources": {
+    "editor": {
+      "revision": "deda9cbe155b68d1db429654ae758490dae8e6e6",
+      "dirty": true,
+      "workingTreeHash": "74fa38e786b0ec2db1708fa7080e2a6d9c8e0df03397e6e02aefb003147e415c"
+    },
+    "package": {
+      "revision": "2af66709f2f7ad4ace3c9b3e190ef7db047575a0",
+      "dirty": false,
+      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "language-eml": {
+      "revision": "2af66709f2f7ad4ace3c9b3e190ef7db047575a0",
+      "dirty": false,
+      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "one-theme": {
+      "revision": "c21d522d79d2accebe8e84c4034bd6d2a8c091e6",
+      "dirty": false,
+      "workingTreeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "fixtures": [
+    {
+      "file": "Review.eml",
+      "sha256": "69881d024a714b66397c9bbba837e08cee16b14b8e368424e9e475250abedf48"
+    }
+  ],
+  "images": [
+    {
+      "file": "demo.png",
+      "label": "MIME headers, boundaries and transfer encodings in a message.",
+      "width": 950,
+      "height": 700,
+      "sha256": "695d7ea2a29da08d2bf25997aebaef9a27a416693a6e8a32f482f26db4e5e680"
+    }
+  ]
+}
