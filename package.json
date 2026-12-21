@@ -1,0 +1,41 @@
+{
+  "name": "language-eml",
+  "author": "lumine-code",
+  "version": "1.0.0",
+  "description": "Email message language support.",
+  "keywords": [
+    "email",
+    "mime",
+    "rfc822",
+    "tree-sitter"
+  ],
+  "repository": "https://github.com/lumine-code/language-eml",
+  "bugs": {
+    "url": "https://github.com/lumine-code/language-eml/issues"
+  },
+  "license": "MIT",
+  "files": [
+    "grammars",
+    "spec",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "engines": {
+    "lumine": "^1.0.0",
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "lumine --test spec",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-n": "^18.6.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
+}

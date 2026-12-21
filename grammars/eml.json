@@ -1,0 +1,15 @@
+{
+  "name": "EML",
+  "scopeName": "text.eml",
+  "type": "tree-sitter",
+  "parser": "tree-sitter-eml",
+  "fileTypes": ["eml"],
+  "injectionNames": ["eml", "message/rfc822"],
+  "treeSitter": {
+    "parserSource": "github:lumine-code/tree-sitter-eml#b785cc623ec5cdb27ffa19270bf95e3e38823d55",
+    "wasmBuildTool": "tree-sitter-cli#v0.27.3",
+    "grammar": "eml.wasm",
+    "highlightsQuery": "eml-highlights.scm",
+    "foldsQuery": "eml-folds.scm"
+  }
+}
