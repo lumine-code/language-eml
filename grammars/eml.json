@@ -4,12 +4,14 @@
   "type": "tree-sitter",
   "parser": "tree-sitter-eml",
   "fileTypes": ["eml"],
+  "firstLineRegex": "^(?:Return-Path:[ \\t]*<[^>\\r\\n]*>|Delivered-To:[ \\t]+[^\\r\\n]*@|Received:[ \\t]+(?:from|by)[ \\t]|Message-I[Dd]:[ \\t]*<[^>\\r\\n]+@|MIME-Version:[ \\t]*1\\.0\\b|From:[ \\t]+[^\\r\\n]*@)",
   "injectionNames": ["eml", "message/rfc822"],
   "treeSitter": {
-    "parserSource": "github:lumine-code/tree-sitter-eml#b785cc623ec5cdb27ffa19270bf95e3e38823d55",
+    "parserSource": "github:lumine-code/tree-sitter-eml#860863146b01d1c078fae9c100a063fc68866689",
     "wasmBuildTool": "tree-sitter-cli#v0.27.3",
     "grammar": "eml.wasm",
     "highlightsQuery": "eml-highlights.scm",
+    "injectionsQuery": "eml-injections.scm",
     "foldsQuery": "eml-folds.scm"
   }
 }

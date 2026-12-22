@@ -1,7 +1,7 @@
 module.exports = {
   version: 1,
-  dependencies: [],
-  viewport: { width: 950, height: 700 },
+  dependencies: ["language-html"],
+  viewport: { width: 950, height: 740 },
   async prepare({ open, state }) {
     state.editor = await open("Review.eml");
     const mode = state.editor.getBuffer().getLanguageMode();

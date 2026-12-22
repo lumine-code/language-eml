@@ -42,4 +42,63 @@ describe("EML grammar", () => {
       "keyword.control.boundary.eml",
     );
   });
+
+  it("recognizes strong first-line mail signatures without claiming ordinary text", () => {
+    for (const first of [
+      "Return-Path: <sender@example.org>",
+      "From: Ana <ana@example.org>",
+      "Received: by mx.example.org",
+      "MIME-Version: 1.0",
+    ]) {
+      expect(lumine.grammars.selectGrammar("cur/148:2,S", first).scopeName).toBe("text.eml");
+    }
+    expect(lumine.grammars.selectGrammar("notes", "Subject: documentation").scopeName).not.toBe(
+      "text.eml",
+    );
+  });
+  it("recognizes structured MIME, route and authentication fields", async () => {
+    const editor = await parse(
+      "Received: from host.test [192.0.2.1]\n by mx.test; Mon, 21 Dec 2026 10:00:00 +0100\nAuthentication-Results: mx.test; spf=pass\nSubject: =?UTF-8?Q?Ren=C3=A9?=\nContent-Type: text/plain; charset=UTF-8\nContent-Disposition: attachment;\n filename*=utf-8''plan-%C5%82.txt\n\nHi",
+    );
+    for (const [row, col, type] of [
+      [0, 12, "route_keyword"],
+      [0, 17, "host"],
+      [0, 28, "ipv4"],
+      [1, 32, "time"],
+      [2, 34, "auth_result"],
+      [3, 12, "encoded_word"],
+      [4, 17, "mime_type"],
+      [6, 3, "parameter_name"],
+      [6, 18, "parameter_value"],
+    ]) {
+      expect(editor.getSyntaxNodeAtBufferPosition([row, col], (n) => n.type === type)?.type)
+        .withContext(type)
+        .toBe(type);
+    }
+  });
+  it("injects only plain MIME bodies, updating the language after a header edit", async () => {
+    for (const lang of ["html", "json", "xml", "diff"])
+      await lumine.packages.activatePackage("language-" + lang);
+    const editor = await parse("Content-Type: text/html\n\n<h1>Report</h1>\n");
+    const scopes = () =>
+      editor.languageMode.getAllInjectionLayers().map((layer) => layer.grammar.scopeName);
+    expect(scopes()).toContain("text.html.basic");
+    for (const [mime, body, scope] of [
+      ["application/json", '{"x":true}', "source.json"],
+      ["application/xml", "<x/>", "text.xml"],
+      ["text/x-diff", "--- old\n+++ new", "source.diff"],
+      ["message/rfc822", "From: user@example.org\n\nText", "text.eml"],
+    ]) {
+      editor.setText("Content-Type: " + mime + "\n\n" + body + "\n");
+      await editor.languageMode.atGrammarSettlement();
+      expect(scopes()).withContext(mime).toContain(scope);
+    }
+    for (const encoding of ["base64", "quoted-printable"]) {
+      editor.setText(
+        "Content-Transfer-Encoding: " + encoding + "\nContent-Type: text/html\n\nPGI+\n",
+      );
+      await editor.languageMode.atGrammarSettlement();
+      expect(scopes()).not.toContain("text.html.basic");
+    }
+  });
 });

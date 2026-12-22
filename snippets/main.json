@@ -1,0 +1,20 @@
+{
+  ".text.eml": {
+    "Plain text email": {
+      "prefix": "eml",
+      "body": "From: ${1:sender@example.org}\nTo: ${2:recipient@example.org}\nSubject: ${3:Subject}\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\n\n${4:Message}\n"
+    },
+    "HTML email": {
+      "prefix": "emlhtml",
+      "body": "From: ${1:sender@example.org}\nTo: ${2:recipient@example.org}\nSubject: ${3:Subject}\nMIME-Version: 1.0\nContent-Type: text/html; charset=UTF-8\n\n<p>${4:Message}</p>\n"
+    },
+    "Multipart email": {
+      "prefix": "emlmulti",
+      "body": "From: ${1:sender@example.org}\nTo: ${2:recipient@example.org}\nSubject: ${3:Subject}\nMIME-Version: 1.0\nContent-Type: multipart/alternative; boundary=\"alternative\"\n\n--alternative\nContent-Type: text/plain; charset=UTF-8\n\n${4:Message}\n\n--alternative\nContent-Type: text/html; charset=UTF-8\n\n<p>$4</p>\n--alternative--\n"
+    },
+    "Email with attachment": {
+      "prefix": "emlattach",
+      "body": "From: ${1:sender@example.org}\nTo: ${2:recipient@example.org}\nSubject: ${3:Subject}\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"mixed\"\n\n--mixed\nContent-Type: text/plain; charset=UTF-8\n\n${4:Message}\n\n--mixed\nContent-Type: application/octet-stream\nContent-Disposition: attachment; filename=\"${5:document.bin}\"\nContent-Transfer-Encoding: base64\n\n${6:AA==}\n--mixed--\n"
+    }
+  }
+}

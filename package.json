@@ -16,6 +16,8 @@
   "license": "MIT",
   "files": [
     "grammars",
+    "settings",
+    "snippets",
     "spec",
     "LICENSE",
     "THIRD_PARTY_NOTICES"
@@ -24,6 +26,12 @@
     "lumine": "^1.0.0",
     "node": ">=24"
   },
+  "specPackages": [
+    "language-html",
+    "language-json",
+    "language-xml",
+    "language-diff"
+  ],
   "scripts": {
     "test": "lumine --test spec",
     "lint": "eslint . --max-warnings 0",
