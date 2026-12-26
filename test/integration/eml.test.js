@@ -1,3 +1,5 @@
+const { describe, beforeEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("EML grammar", () => {
   beforeEach(async () => {
     await lumine.packages.activatePackage("language-eml");
@@ -8,8 +10,8 @@ describe("EML grammar", () => {
     const mode = editor.getBuffer().getLanguageMode();
     await mode.ready;
     await mode.atGrammarSettlement();
-    expect(editor.getGrammar().scopeName).toBe("text.eml");
-    expect(editor.getSyntaxNodeAtBufferPosition([0, 0], (n) => !n.parent).hasError).toBe(false);
+    assert.equal(editor.getGrammar().scopeName, "text.eml");
+    assert.equal(editor.getSyntaxNodeAtBufferPosition([0, 0], (n) => !n.parent).hasError, false);
     return editor;
   }
   it("recognizes fields, continued values, quotes and dates", async () => {
@@ -23,8 +25,11 @@ describe("EML grammar", () => {
       [3, 8, "constant.other.date"],
       [6, 1, "markup.quote"],
     ]) {
-      expect(editor.scopeDescriptorForBufferPosition([row, col]).getScopesArray()).toContain(
-        scope + ".eml",
+      assert.ok(
+        editor
+          .scopeDescriptorForBufferPosition([row, col])
+          .getScopesArray()
+          .includes(scope + ".eml"),
       );
     }
   });
@@ -35,11 +40,14 @@ describe("EML grammar", () => {
         "--a--\n",
     );
     const payload = editor.getSyntaxNodeAtBufferPosition([30, 1], (n) => n.type === "base64");
-    expect(payload.startPosition.row).toBe(6);
-    expect(payload.endPosition.row).toBe(24006);
-    expect(editor.isFoldableAtBufferRow(6)).toBe(true);
-    expect(editor.scopeDescriptorForBufferPosition([24006, 1]).getScopesArray()).toContain(
-      "keyword.control.boundary.eml",
+    assert.equal(payload.startPosition.row, 6);
+    assert.equal(payload.endPosition.row, 24006);
+    assert.equal(editor.isFoldableAtBufferRow(6), true);
+    assert.ok(
+      editor
+        .scopeDescriptorForBufferPosition([24006, 1])
+        .getScopesArray()
+        .includes("keyword.control.boundary.eml"),
     );
   });
 
@@ -50,9 +58,10 @@ describe("EML grammar", () => {
       "Received: by mx.example.org",
       "MIME-Version: 1.0",
     ]) {
-      expect(lumine.grammars.selectGrammar("cur/148:2,S", first).scopeName).toBe("text.eml");
+      assert.equal(lumine.grammars.selectGrammar("cur/148:2,S", first).scopeName, "text.eml");
     }
-    expect(lumine.grammars.selectGrammar("notes", "Subject: documentation").scopeName).not.toBe(
+    assert.notEqual(
+      lumine.grammars.selectGrammar("notes", "Subject: documentation").scopeName,
       "text.eml",
     );
   });
@@ -71,9 +80,11 @@ describe("EML grammar", () => {
       [6, 3, "parameter_name"],
       [6, 18, "parameter_value"],
     ]) {
-      expect(editor.getSyntaxNodeAtBufferPosition([row, col], (n) => n.type === type)?.type)
-        .withContext(type)
-        .toBe(type);
+      assert.equal(
+        editor.getSyntaxNodeAtBufferPosition([row, col], (n) => n.type === type)?.type,
+        type,
+        type,
+      );
     }
   });
   it("injects only plain MIME bodies, updating the language after a header edit", async () => {
@@ -82,7 +93,7 @@ describe("EML grammar", () => {
     const editor = await parse("Content-Type: text/html\n\n<h1>Report</h1>\n");
     const scopes = () =>
       editor.languageMode.getAllInjectionLayers().map((layer) => layer.grammar.scopeName);
-    expect(scopes()).toContain("text.html.basic");
+    assert.ok(scopes().includes("text.html.basic"));
     for (const [mime, body, scope] of [
       ["application/json", '{"x":true}', "source.json"],
       ["application/xml", "<x/>", "text.xml"],
@@ -91,14 +102,14 @@ describe("EML grammar", () => {
     ]) {
       editor.setText("Content-Type: " + mime + "\n\n" + body + "\n");
       await editor.languageMode.atGrammarSettlement();
-      expect(scopes()).withContext(mime).toContain(scope);
+      assert.ok(scopes().includes(scope), mime);
     }
     for (const encoding of ["base64", "quoted-printable"]) {
       editor.setText(
         "Content-Transfer-Encoding: " + encoding + "\nContent-Type: text/html\n\nPGI+\n",
       );
       await editor.languageMode.atGrammarSettlement();
-      expect(scopes()).not.toContain("text.html.basic");
+      assert.ok(!scopes().includes("text.html.basic"));
     }
   });
 });

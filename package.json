@@ -18,7 +18,7 @@
     "grammars",
     "settings",
     "snippets",
-    "spec",
+    "test/integration",
     "LICENSE",
     "THIRD_PARTY_NOTICES"
   ],
@@ -33,7 +33,7 @@
     "language-diff"
   ],
   "scripts": {
-    "test": "lumine --test spec",
+    "test": "lumine --test test/integration",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

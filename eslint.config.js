@@ -11,7 +11,7 @@ module.exports = [
   {
     // Fixtures are asserted content, not source: their scopes and columns are
     // checked by the specs, and some are deliberately not valid programs.
-    ignores: ["spec/fixtures/**", "demo/**"],
+    ignores: ["demo/**"],
   },
   js.configs.recommended,
   n.configs["flat/recommended-script"],
@@ -41,27 +41,6 @@ module.exports = [
     // The lint configuration itself requires devDependencies; it never ships.
     files: ["eslint.config.js"],
     rules: {
-      "n/no-unpublished-require": "off",
-      "n/no-extraneous-require": "off",
-    },
-  },
-  {
-    // Jasmine specs run in the editor's test runner with its fake-clock helper.
-    files: ["spec/**", "**/*-spec.js"],
-    languageOptions: {
-      globals: {
-        ...globals.jasmine,
-        advanceClock: "readonly",
-        // Waiting primitives injected onto `window` by the editor's spec harness.
-        conditionPromise: "readonly",
-        emitterEventPromise: "readonly",
-        flushMicrotasks: "readonly",
-        timeoutPromise: "readonly",
-        waitForFrames: "readonly",
-      },
-    },
-    rules: {
-      "n/no-missing-require": "off",
       "n/no-unpublished-require": "off",
       "n/no-extraneous-require": "off",
     },
